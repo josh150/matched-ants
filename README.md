@@ -1,5 +1,7 @@
 # Same statistics, opposite fates
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-20-000158.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000158)
+
 **Two Langton ants look identical for four moves. One leaves forever and the other always comes back.**
 
 Project direction and maintenance: Josh Miller · Wander research · Lean 4.37.0
