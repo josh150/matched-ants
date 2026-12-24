@@ -29,10 +29,14 @@ sources:
       was never shared outside the project. It contains the written argument for
       the family in matched_pair and every_weight, and finite certificates for
       the highways. To our knowledge the following are first presented in this
-      formalization: the comparison in matched_pair, the weights in every_weight,
-      the proof in prefix_highway from a blank grid for every continuation, and
-      the period 38 highway in slow_highway. Infinite returns and the period 18
-      highway were already known. See the sources below.
+      formalization: the comparison in matched_pair and the weights in
+      every_weight. The other three theorems were proved or certified by others
+      first, as a comparison of sources on 23 December 2026 showed. Infinite
+      returns for aligned pairs and the period 18 highway for every continuation
+      have earlier Lean proofs in TurmiteLean. The period 38 highway was reported
+      in 2019 and certified by a program on 14 December 2026. We found no earlier
+      Lean proof of the period 38 highway. See the sources and related
+      formalizations below.
   - title: "Three blank-plane highway proofs in Lean 4 (internal draft)"
     type: other
     relationship: other
@@ -53,7 +57,9 @@ sources:
       their even run-length theorem, and the returning ant in matched_pair uses
       it. Their theorem also covers runs that are even only in cyclic order. A
       parity count replaces the Jordan curve theorem. The paper already remarks
-      that the full force of that theorem is not needed.
+      that the full force of that theorem is not needed. TurmiteLean, listed
+      under related formalizations, replaced it earlier by an equivalent parity
+      of edge crossings.
   - title: "Ants on the highway"
     authors: ["Anahí Gajardo", "Victor H. Lutfalla", "Michaël Rao"]
     type: paper
@@ -92,7 +98,92 @@ sources:
     relationship: background
     location: "https://github.com/timclicks/turmite-autoresearch/blob/e380b1ee9190a018428fb4fe224582035bc06da7/notes/frontier-results.md"
     note: "Reports words that share the path of RRL in finite runs."
+  - title: "Turmite Highway Atlas"
+    authors: ["Liam Welsh"]
+    type: other
+    relationship: independently-proves
+    location: "https://github.com/lcww1/turmite-highway-atlas/blob/5da41d9b46bf5c08d75c4edd85aacf63eaa38344/data/fifteen/certificates.csv#L12"
+    note: >-
+      Commit dated 14 December 2026. Certifies the highway of LLRRRLRLRRRRRRR
+      from a blank grid: period 38, one cell east and one north per period,
+      positions repeating from move 315 and whole steps from move 316, with 38
+      the least period. A program checks the certificate and METHODS.md gives the
+      induction. It is not a formal proof. slow_highway proves the same highway
+      in Lean from move 506 and claims no least value. We compared the two on
+      23 December 2026.
+  - title: "Langton's Ant Project, rule database"
+    authors: ["Langton's Ant Project contributors"]
+    type: other
+    relationship: background
+    location: "https://langtonsant.es/db/rules?data%5B1%5D%5B0%5D=32604&fields=1023"
+    note: >-
+      Rule 32604 is LLRRRLRLRRRRRRR. A run by MrCamoga dated 21 April 2019
+      records a highway of period 38 with drift (1,1). Rule 36 is LLRLLR, with
+      period 18 in a record dated 2 January 2020. These are reports of finite
+      runs, and the project says its period finder can miss.
+  - title: "Do the census highways survive a configuration-level check? (highway decider)"
+    authors: ["Tim McNamara"]
+    type: other
+    relationship: background
+    location: "https://github.com/timclicks/turmite-autoresearch/blob/a9dfa4db41fd804621538207b652c955bd8db982/experiments/archive/2026-10-highway-decider/README.md"
+    note: >-
+      Dated 23 October 2026. For the exact words RRL and RRLRRL a program checks
+      a finite certificate on the grid reached at move 92. The Lean theorem
+      Sweeper.cycler in the same repository proves that such a certificate gives
+      the highway forever, for any cyclic ant. The certificate is checked by the
+      program and not in Lean. This is an earlier general form of the induction
+      behind prefix_highway and slow_highway.
+  - title: "Slow ants and the Ising model"
+    authors: ["rayhandestian"]
+    type: other
+    relationship: background
+    location: "https://github.com/rayhandestian/slow-ants/tree/362ea7e0e731ffb04584599e8aca2f2d5facdd85"
+    note: >-
+      Public repository dated 15 November 2026. Its text says an AI wrote it
+      and that no person checked the mathematics. Step 3 of docs/derivation.md
+      has the count that gives a marked cell the weight m/(n-m), for any finite
+      graph. Its README reports from finite runs that rules this count cannot
+      tell apart can differ in fate: 33 census rules above its threshold build
+      highways, and rules beginning RRLRRL build the highway of RRL. It
+      compares no two rules over several moves and proves neither fate. We
+      compared it with this package on 23 December 2026.
+  - title: "Diffusion in Lorentz Lattice Gas Cellular Automata: the honeycomb and quasi-lattices compared with the square and triangular lattices"
+    authors: ["F. Wang", "E. G. D. Cohen"]
+    type: paper
+    relationship: background
+    location: "https://arxiv.org/abs/comp-gas/9501006"
+    note: >-
+      Section 2B. The Boltzmann approximation ignores correlations between a
+      scatterer and the particle and gives one equation for fixed and for
+      flipping scatterers. This is background for why the two laws in
+      matched_pair agree through four moves: two rules can differ only when
+      the walker returns to a site it has changed.
 related_formalizations:
+  - id: "https://github.com/lcww1/turmite-lean/blob/a00e6b68752959d9ab8b95544621697a3939b6f7/TurmiteLean/Highways/LLRLLR.lean"
+    relationship: other
+    note: >-
+      Liam Welsh, TurmiteLean, commit dated 19 November 2026. An earlier Lean
+      proof of the LLRLLR half of prefix_highway, and stronger: blank_highway
+      proves that every word starting LLRLLR repeats its position, heading and
+      symbol read every 18 moves from move 55, with 38 and 55 the first such
+      moves and 18 the least period. The RRLRRL half is its mirror image. The
+      general PrefixCertificate in the same project, dated 19 and 20 November
+      2026, is an earlier Lean form of the induction. No proofs are imported
+      from it. We compared it with this package on 23 December 2026.
+  - id: "https://github.com/lcww1/turmite-lean/blob/748bb014b8eb3cdbd3dcae10b881fa91584897d8/TurmiteLean/Highways/PairedReturns.lean"
+    relationship: other
+    note: >-
+      Liam Welsh, TurmiteLean, commit dated 20 November 2026. An earlier Lean
+      proof of paired_return for words that start with L: PairAligned.at_return
+      proves infinitely many returns to the start for every word of even length
+      made of aligned equal pairs, with a mirror symmetric grid at each return.
+      Words that start with R are the mirror image. Parity/History.lean in the
+      same project, dated 21 October 2026, proves the LLRR case. No proofs are
+      imported from it. Its proof labels each edge with the parity of its
+      crossings. A comparison on 23 December 2026 found that this label is the
+      difference of our ray count at the two unit squares beside the edge, so
+      the two parity arguments carry the same invariant. A program checked the
+      comparison on sample words. It is not proved in Lean.
   - id: "https://github.com/josh150/langton-separated-clocks/commit/806a0a70184d3d6ba757c52768dc4f0355b20c9b"
     relationship: other
     note: "Josh Miller, Optimal separated clocks for cyclic Langton ants. The same ant model with a different question. No proofs are imported from it."
@@ -137,8 +228,13 @@ review:
     package compared the five statements with the documents, wrote its own
     simulation and tested the check scripts. It found no wrong statement. Its
     corrections to the documents and scripts were then applied. It did not
-    read the Lean proofs line by line. No person has independently reviewed
-    the work. Counts exclude the five intentional Challenge holes.
+    read the Lean proofs line by line. On 23 December 2026 Anthropic Claude
+    Fable 5.2 compared the package with earlier public work at the commits
+    cited in the sources. It read the earlier Lean proofs of the period 18
+    highway and of the paired returns and did not build them. The credits
+    were corrected and no statement or proof changed. No person has
+    independently reviewed the work. Counts exclude the five intentional
+    Challenge holes.
 fidelity:
   divergences: >-
     The README describes phases as visit counts. Lean stores each phase in
